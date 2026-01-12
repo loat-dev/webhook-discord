@@ -1,0 +1,317 @@
+{
+  "title": "Discord form element",
+  "description": "Schema for validating a Discord form element.",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": true,
+    "content": {
+      "type": "string",
+      "title": "Message content",
+      "description": "The message contents (up to 2000 characters)."
+    },
+    "username": {
+      "type": "string",
+      "title": "Username of the webhook",
+      "description": "Override the default username of the webhook."
+    },
+    "avatar_url": {
+      "type": "string",
+      "title": "Username of the webhook",
+      "description": "Override the default username of the webhook."
+    },
+    "tts": {
+      "type": "boolean",
+      "title": "TTS message",
+      "description": "Set to `true`, if this is a TTS message."
+    },
+    "embeds": {
+      "type": "array",
+      "title": "Embedded rich content",
+      "description": "Array of up to 10 embed objects.",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "title": "Embed",
+        "description": "",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Embed title",
+            "description": "",
+            "maxLength": 256
+          },
+          "type": {
+            "type": "string",
+            "title": "Embed type",
+            "description": "",
+            "enum": [ "rich" ]
+          },
+          "description": {
+            "type": "string",
+            "title": "Embed description",
+            "description": "",
+            "maxLength": 4096
+          },
+          "url": {
+            "type": "string",
+            "title": "Embed URL",
+            "description": ""
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Embed timestamp",
+            "description": ""
+          },
+          "color": {
+            "type": "integer",
+            "title": "Embed color",
+            "description": ""
+          },
+          "footer": {
+            "type": "object",
+            "title": "Embed footer",
+            "description": "",
+            "properties": {
+              "text": {
+                "type": "string",
+                "title": "Embed footer text",
+                "description": "",
+                "maxLength": 2048
+              },
+              "icon_url": {
+                "type": "string",
+                "title": "Embed footer icon URL",
+                "description": ""
+              },
+              "proxy_icon_url": {
+                "type": "string",
+                "title": "Embed footer proxy icon URL",
+                "description": ""
+              }
+            }
+          },
+          "image": {
+            "type": "object",
+            "title": "Embed image",
+            "description": "",
+            "properties": {
+              "url": {
+                "type": "string",
+                "title": "Embed image URL",
+                "description": ""
+              },
+              "proxy_url": {
+                "type": "string",
+                "title": "Embed image proxy URL",
+                "description": ""
+              },
+              "height": {
+                "type": "integer",
+                "title": "Embed image height",
+                "description": ""
+              },
+              "width": {
+                "type": "integer",
+                "title": "Embed image width",
+                "description": ""
+              }
+            }
+          },
+          "thumbnail": {
+            "type": "object",
+            "title": "Embed thumbnail",
+            "description": "",
+            "properties": {
+              "url": {
+                "type": "string",
+                "title": "Embed thumbnail URL",
+                "description": ""
+              },
+              "proxy_url": {
+                "type": "string",
+                "title": "Embed thumbnail proxy URL",
+                "description": ""
+              },
+              "height": {
+                "type": "integer",
+                "title": "Embed thumbnail height",
+                "description": ""
+              },
+              "width": {
+                "type": "integer",
+                "title": "Embed thumbnail width",
+                "description": ""
+              }
+            }
+          },
+          "video": {
+            "type": "object",
+            "title": "Embed video",
+            "description": "",
+            "properties": {
+              "url": {
+                "type": "string",
+                "title": "Embed video URL",
+                "description": ""
+              },
+              "proxy_url": {
+                "type": "string",
+                "title": "Embed video proxy URL",
+                "description": ""
+              },
+              "height": {
+                "type": "integer",
+                "title": "Embed video height",
+                "description": ""
+              },
+              "width": {
+                "type": "integer",
+                "title": "Embed video width",
+                "description": ""
+              }
+            }
+          },
+          "provider": {
+            "type": "object",
+            "title": "Embed provider",
+            "description": "",
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Embed provider name",
+                "description": ""
+              },
+              "url": {
+                "type": "string",
+                "title": "Embed provider url",
+                "description": ""
+              }
+            }
+          },
+          "author": {
+            "type": "object",
+            "title": "Embed author",
+            "description": "",
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Embed author name",
+                "description": "",
+                "maxLength": 256
+              },
+              "url": {
+                "type": "string",
+                "title": "Embed author url",
+                "description": ""
+              },
+              "icon_url": {
+                "type": "string",
+                "title": "Embed author icon url",
+                "description": ""
+              },
+              "proxy_icon_url": {
+                "type": "string",
+                "title": "Embed author proxy icon url",
+                "description": ""
+              }
+            }
+          },
+          "fields": {
+            "type": "array",
+            "title": "Embed fields",
+            "description": "",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "title": "Embed field name",
+                  "description": "",
+                  "maxLength": 256
+                },
+                "value": {
+                  "type": "string",
+                  "title": "Embed field value",
+                  "description": "",
+                  "maxLength": 1024
+                },
+                "inline": {
+                  "type": "boolean",
+                  "title": "Embed field inline",
+                  "description": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "allowed_mentions": {
+      "type": "object",
+      "title": "Allowed mentions",
+      "description": "Allowed mentions for the message.",
+      "properties": {
+        "parse": {
+          "type": "array",
+          "title": "Allowed mentions parse",
+          "description": "",
+          "items": {
+            "type": "string",
+            "enum": [ "users" ]
+          }
+        },
+        "users": {
+          "type": "array",
+          "title": "Allowed mentions users",
+          "description": "",
+          "maxItems": 100,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "title": "Array of message component",
+      "description": "The components to include with the message."
+    },
+    "files": {
+      "type": "array",
+      "title": "Array of file contents",
+      "description": "The contents of the file being sent."
+    },
+    "attachments": {
+      "type": "array",
+      "title": "Array of partial attachment objects",
+      "description": "Attachment objects with filename and description."
+    },
+    "flags": {
+      "type": "integer",
+      "title": "Message flags",
+      "description": "Message flags combined as a bitfield."
+    },
+    "thread_name": {
+      "type": "string",
+      "title": "Thread name",
+      "description": "Name of thread to create (requires the webhook channel to be a forum or media channel)."
+    },
+    "applied_tags": {
+      "type": "array",
+      "title": "Applied tags",
+      "description": "Array of tag ids to apply to the thread (requires the webhook channel to be a forum or media channel)."
+    },
+    "poll": {
+      "type": "object",
+      "title": "Poll",
+      "description": "A poll request object."
+    }
+  },
+  "oneOf": [
+    { "required": [ "content" ] },
+    { "required": [ "embeds" ] },
+    { "required": [ "files" ] },
+    { "required": [ "poll" ] }
+  ]
+}
